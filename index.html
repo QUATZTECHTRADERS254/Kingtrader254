@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>QUATZTECH-MEDIA SUPERBOT 2026 · LIGHTNING EDITION</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui;
+  background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);
+  min-height:100vh;padding:20px;color:#fff;
+}
+.container{
+  max-width:1200px;margin:0 auto;
+}
+.header{
+  text-align:center;margin-bottom:20px;
+}
+h1{color:#00ff88;margin-bottom:8px}
+.subtitle{color:#cfeee0;font-size:13px}
+
+.bot-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(400px, 1fr));
+  gap:16px;
+  margin-top:20px;
+}
+
+.bot-card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(10px);
+  border-radius:12px;
+  padding:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.35);
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+.bot-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.bot-title{
+  font-weight:bold;
+  color:#00ff88;
+  font-size:16px;
+}
+
+.bot-actions{
+  display:flex;
+  gap:6px;
+}
+
+.box{
+  background:rgba(0,0,0,0.18);
+  padding:12px;
+  border-radius:8px;
+  margin-bottom:10px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.full{grid-column:1/-1}
+
+label{
+  display:block;
+  margin-bottom:4px;
+  color:#aaf3c1;
+  font-size:12px;
+  font-weight:600;
+}
+
+input[type="text"], input[type="password"], input[type="number"], select{
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:2px solid rgba(255,255,255,0.04);
+  background:rgba(255,255,255,0.03);
+  color:#fff;
+  font-size:13px;
+}
+
+button{
+  padding:8px 12px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  font-size:12px;
+  transition:all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+button:active:not(:disabled) {
+  transform:translateY(0);
+}
+
+.btn-primary{
+  background:#00ff88;
+  color:#053;
+}
+.btn-danger{
+  background:#ff4444;
+  color:#fff;
+}
+.btn-warning{
+  background:#ffaa00;
+  color:#fff;
+}
+.btn-secondary{
+  background:#2a5298;
+  color:#fff;
+}
+.btn-info{
+  background:#0088cc;
+  color:#fff;
+}
+.btn-success{
+  background:#28a745;
+  color:#fff;
+}
+.btn-purple{
+  background:#9c27b0;
+  color:#fff;
+}
+.btn-disabled{
+  background:#6c757d;
+  color:#fff;
+  cursor:not-allowed;
+  opacity:0.6;
+  transform:none !important;
+  box-shadow:none !important;
+}
+
+.small{
+  padding:4px 8px;
+  font-size:11px;
+}
+
+.stats{
+  display:flex;
+  gap:8px;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+
+.stat{
+  flex:1;
+  min-width:80px;
+  background:rgba(255,255,255,0.03);
+  padding:6px;
+  border-radius:6px;
+  text-align:center;
+}
+
+.stat .label{
+  color:#cfeee0;
+  font-size:10px;
+}
+
+.stat .value{
+  font-size:14px;
+  font-weight:800;
+  margin-top:2px;
+}
+
+.logs{
+  background:#000;
+  padding:8px;
+  border-radius:6px;
+  color:#00ff88;
+  font-family:monospace;
+  font-size:10px;
+  max-height:120px;
+  overflow:auto;
+  margin-top:8px;
+}
+
+#masterControls{
+  background:rgba(0,0,0,0.25);
+  padding:16px;
+  border-radius:12px;
+  margin-bottom:20px;
+  border:1px solid rgba(0,255,136,0.2);
+}
+
+.master-stats{
+  display:flex;
+  gap:15px;
+  margin-top:12px;
+  flex-wrap:wrap;
+}
+
+.master-stat{
+  background:rgba(0,0,0,0.3);
+  padding:10px;
+  border-radius:8px;
+  min-width:120px;
+  text-align:center;
+}
+
+.master-stat .label{
+  color:#cfeee0;
+  font-size:11px;
+}
+
+.master-stat .value{
+  font-size:18px;
+  font-weight:800;
+  margin-top:4px;
+  color:#00ff88;
+}
+
+.win-indicator {
+  animation: winPulse 1s infinite;
+  border-color: #00ff88 !important;
+}
+
+@keyframes winPulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+}
+
+.status-connected { color: #00ff88 !important; }
+.status-disconnected { color: #ff4444 !important; }
+.status-connecting { color: #ffaa00 !important; }
+
+.multiplier-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(156,39,176,0.15);
+  padding: 6px 8px;
+  border-radius: 6px;
+  margin-top: 5px;
+}
+.multiplier-row label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+.multiplier-row input {
+  width: 80px;
+  text-align: right;
+  step: 0.1;
+}
+
+.win-stop-badge {
+  background: #ff4444;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.next-stake-display {
+  background: rgba(156,39,176,0.2);
+  border: 1px solid rgba(156,39,176,0.5);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 5px;
+  color: #ffaa00;
+  font-weight: bold;
+}
+
+.round-info {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: #cfeee0;
+  justify-content: center;
+}
+
+.round-badge {
+  background: rgba(0,255,136,0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.sync-timer {
+  color: #ffaa00;
+  font-weight: bold;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@media(max-width:920px){
+  .bot-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>⚡ QUATZTECH-MEDIA SUPERBOT 2026 · LIGHTNING EDITION ⚡</h1>
+    <div class="subtitle">INSTANT EXECUTION • WIN = ALL BOTS STOP • DECIMAL MULTIPLIER</div>
+  </div>
+
+  <!-- TOP BANNER - Deriv Sign-up (NEW USERS) -->
+  <div style="margin: 10px 0 20px 0; text-align: center; width: 100%; background: linear-gradient(145deg, #00ff8820, #00aaff20); padding: 15px; border-radius: 12px; border: 1px solid #00ff8840;">
+    <div style="color: #00ff88; font-size: 14px; margin-bottom: 8px; font-weight: bold;">🆕 DON'T HAVE AN ACCOUNT? GET STARTED HERE!</div>
+    <a href="https://track.deriv.com/_7aQ4_Vfa03FQQT3Uw4VhiWNd7ZgqdRLk/1/" target="_blank" rel="nofollow" style="text-decoration: none;">
+      <img src="https://deriv.partners/assets/image/imageoriginal/Accumulators%201EN%20320x100.png" alt="Sign up to Deriv - Up to 5% compounding" style="max-width: 100%; width: auto; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,255,136,0.3); border: 1px solid #00ff88;">
+    </a>
+    <div style="color: #cfeee0; font-size: 11px; margin-top: 8px;">👉 Click the banner above to create your FREE Deriv account!</div>
+  </div>
+
+  <!-- Master Controls -->
+  <div id="masterControls">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div style="font-weight:bold; color:#00ff88;">⚡ LIGHTNING CONTROLS ⚡</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="addNewBot" class="btn-primary">+ Add New Bot</button>
+        <button id="startAllBots" class="btn-secondary">▶ START ALL (SYNC)</button>
+        <button id="stopAllBots" class="btn-danger">■ STOP ALL</button>
+        <button id="clearAllLogs" class="btn-info">🗑️ CLEAR ALL LOGS</button>
+        <button id="toggleAutoConnect" class="btn-success">🔌 Auto-Connect: OFF</button>
+        <button id="refreshTargets" class="btn-warning">🔄 Refresh Targets</button>
+      </div>
+    </div>
+
+    <!-- INSIDE MASTER CONTROLS BANNER - 468x60 (NEW USERS) -->
+    <div style="margin: 15px 0; text-align: center; background: rgba(0,255,136,0.1); padding: 12px; border-radius: 8px; border: 1px dashed #00ff88;">
+      <div style="color: #00ff88; font-size: 12px; margin-bottom: 5px;">⚡ NEW TRADERS: SIGN UP & GET STARTED ⚡</div>
+      <a href="https://track.deriv.com/_7aQ4_Vfa03FQQT3Uw4VhiWNd7ZgqdRLk/1/" target="_blank">
+        <img src="https://deriv.partners/assets/image/imageoriginal/Accumulators%202EN%20468x60.png" alt="Sign up to Deriv - Up to 5% compounding growth per tick" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #00ff88;">
+      </a>
+    </div>
+
+    <div class="master-stats">
+      <div class="master-stat">
+        <div class="label">Total Bots</div>
+        <div id="totalBots" class="value">0</div>
+      </div>
+      <div class="master-stat">
+        <div class="label">Running Bots</div>
+        <div id="runningBots" class="value">0</div>
+      </div>
+      <div class="master-stat">
+        <div class="label">Connected Bots</div>
+        <div id="connectedBots" class="value">0</div>
+      </div>
+      <div class="master-stat">
+        <div class="label">Unique Accounts</div>
+        <div id="uniqueAccounts" class="value">0</div>
+      </div>
+      <div class="master-stat">
+        <div class="label">Total Balance</div>
+        <div id="totalBalance" class="value">$0.00</div>
+      </div>
+      <div class="master-stat">
+        <div class="label">Total Profit</div>
+        <div id="totalMasterProfit" class="value">$0.00</div>
+      </div>
+      <div class="master-stat">
+        <div class="label">Target Profit</div>
+        <div id="targetProfitDisplay" class="value">$0.00</div>
+      </div>
+    </div>
+    
+    <div style="margin-top:12px; padding:10px; background:rgba(255,68,68,0.1); border-radius:6px; border:1px solid rgba(255,68,68,0.3);">
+      <div style="color:#ff4444; font-weight:bold; margin-bottom:4px;">⏹️ WIN-STOP MODE ACTIVE</div>
+      <div style="color:#cfeee0; font-size:11px;">
+        When ANY bot wins, ALL bots will stop trading immediately.<br>
+        <b>Target Profit:</b> <input type="number" id="globalTargetProfit" min="0" step="0.01" value="0" placeholder="0 = disabled" style="width:80px; padding:2px; margin:0 5px;"> $ (global target)
+      </div>
+    </div>
+  </div>
+
+  <!-- Bot Container -->
+  <div id="botContainer" class="bot-grid">
+    <!-- Bots will be dynamically added here -->
+  </div>
+  
+  <!-- Footer Note -->
+  <div style="margin-top: 20px; text-align: center; color: #cfeee0; font-size: 11px; padding: 10px; border-top: 1px solid rgba(255,255,255,0.1);">
+    <span>⚡ <strong>LIGHTNING FAST EXECUTION</strong> - No delays! 5-second pause only after trades ⚡</span>
+  </div>
+</div>
+
+<script>
+// GLOBAL VARIABLES
+let bots = [];
+let botCounter = 1;
+let autoConnectEnabled = false;
+let globalTargetProfit = 0;
+let autoConnectInterval = null;
+let roundCount = 1;
+let syncTimer = null;
+let pendingBots = new Set();
+let isSyncInProgress = false;
+
+// Store unique accounts with their latest balance
+const uniqueAccounts = new Map(); // email -> { balance, lastUpdated }
+
+// FIXED: clamp stake with proper decimal support (0.01 precision)
+function clampStake(value) {
+  let num = parseFloat(value);
+  if (isNaN(num) || num < 0.35) num = 0.35;
+  if (num > 50000) num = 50000;
+  return Math.round(num * 100) / 100; // 2 decimal places
+}
+
+// Function to stop ALL bots - INSTANT
+function stopAllBotsImmediately(winningBotId = null) {
+  console.log('Stopping ALL bots immediately' + (winningBotId ? ` (triggered by Bot ${winningBotId})` : ''));
+  bots.forEach(bot => {
+    if (bot.isTrading) {
+      bot.stopTrading();
+    }
+  });
+  isSyncInProgress = false;
+  pendingBots.clear();
+  if (syncTimer) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+}
+
+// Function to synchronize next round of trades
+function syncNextRound() {
+  if (!isSyncInProgress || pendingBots.size === 0) {
+    isSyncInProgress = false;
+    pendingBots.clear();
+    return;
+  }
+
+  roundCount++;
+  
+  // Convert pendingBots Set to array and execute all at once
+  const botsToExecute = Array.from(pendingBots);
+  pendingBots.clear();
+  
+  // Log round info for all bots
+  botsToExecute.forEach(bot => {
+    if (bot.isTrading && !bot.stopRequested && !bot.currentContractId) {
+      bot.log(`📊 ROUND ${roundCount} - Next stake: $${bot.currentStake.toFixed(2)} (${bot.multiplier}x multiplier)`);
+    }
+  });
+  
+  // Execute all trades INSTANTLY - NO DELAY
+  botsToExecute.forEach(bot => {
+    if (bot.isTrading && !bot.stopRequested && !bot.currentContractId) {
+      bot.placeTrade();
+    }
+  });
+  isSyncInProgress = false;
+}
+
+// BOT CLASS
+class TradingBot {
+  constructor(id, name = `Bot ${id}`) {
+    this.id = id;
+    this.name = name;
+    this.ws = null;
+    this.isConnected = false;
+    this.isTrading = false;
+    this.stopRequested = false;
+    this.currentContractId = null;
+    this.apiToken = "";
+    this.accountBalance = 0;
+    this.initialBalance = 0;
+    this.email = "";
+    this.lastProfitLoss = 0;
+    this.wins = 0;
+    this.losses = 0;
+    this.totalProfit = 0;
+    this.targetProfit = 0;
+    this.pendingMultiplier = false;
+    
+    // Multiplier & loss recovery - NOW SUPPORTS DECIMALS (0.5, 1.5, 2.5, etc.)
+    this.baseStake = 5.0;
+    this.currentStake = 5.0;
+    this.nextStake = 5.0;
+    this.multiplier = 2.0;
+    
+    this.settings = {
+      baseStake: 5,
+      digit: '0',
+      duration: '1',
+      volatility: 'R_100',
+      contractType: 'DIGITMATCH'
+    };
+    
+    this.createDOM();
+  }
+  
+  createDOM() {
+    const botCard = document.createElement('div');
+    botCard.className = 'bot-card';
+    botCard.id = `bot-${this.id}`;
+    botCard.innerHTML = this.getHTMLTemplate();
+    document.getElementById('botContainer').appendChild(botCard);
+    
+    this.setupDOMReferences();
+    this.attachEventListeners();
+    this.updateDigitSelectionVisibility();
+    this.updateNextStakeDisplay();
+  }
+  
+  getHTMLTemplate() {
+    return `
+      <div class="bot-header">
+        <div class="bot-title">
+          ${this.name}
+          <span class="win-stop-badge">WIN=ALL STOP</span>
+        </div>
+        <div class="bot-actions">
+          <button class="small btn-secondary duplicate-bot" data-botid="${this.id}">Duplicate</button>
+          <button class="small btn-warning remove-bot" data-botid="${this.id}">Remove</button>
+        </div>
+      </div>
+      
+      <div class="box">
+        <div class="grid">
+          <div>
+            <label>API Token</label>
+            <input type="password" class="api-token" placeholder="Deriv API token" value="${this.apiToken}">
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <div style="display:flex; gap:6px;">
+              <button class="small connect-btn">Connect</button>
+              <button class="small disconnect-btn">Disconnect</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Status</div>
+            <div class="value connection-status status-disconnected">Disconnected</div>
+          </div>
+          <div class="stat">
+            <div class="label">Balance</div>
+            <div class="value balance-display">$0.00</div>
+          </div>
+          <div class="stat">
+            <div class="label">Email</div>
+            <div class="value email-display">-</div>
+          </div>
+          <div class="stat">
+            <div class="label">Wins</div>
+            <div class="value wins-display">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Losses</div>
+            <div class="value losses-display">0</div>
+          </div>
+        </div>
+        
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <div style="flex:1; background:rgba(0,255,136,0.1); padding:6px; border-radius:4px;">
+            <div style="color:#00ff88; font-size:10px;">Profit/Loss</div>
+            <div class="profit-display" style="font-size:14px; font-weight:bold;">$0.00</div>
+          </div>
+          <div style="flex:1; background:rgba(255,170,0,0.1); padding:6px; border-radius:4px;">
+            <div style="color:#ffaa00; font-size:10px;">Target Profit</div>
+            <div class="target-profit-display" style="font-size:14px; font-weight:bold;">$0.00</div>
+          </div>
+        </div>
+        
+        <div class="next-stake-display" id="next-stake-${this.id}">
+          Next Stake: $5.00 (2.0x)
+        </div>
+      </div>
+      
+      <div class="box">
+        <div class="grid">
+          <div>
+            <label>Base Stake ($)</label>
+            <input type="number" min="0.35" max="50000" step="0.01" value="5.00" class="base-stake">
+          </div>
+          <div>
+            <label>Target Profit ($)</label>
+            <input type="number" min="0" step="0.01" value="0" class="target-profit-input" placeholder="0 = disabled">
+          </div>
+        </div>
+        
+        <div class="multiplier-row">
+          <label>🔁 Loss Multiplier</label>
+          <input type="number" min="0.1" max="10.0" step="0.1" value="2.0" class="multiplier-input" title="NOW SUPPORTS DECIMALS! (0.5, 1.5, 2.5, etc.)">
+          <span style="font-size:11px; opacity:0.8;">✓ DECIMALS SUPPORTED</span>
+        </div>
+        
+        <div class="grid">
+          <div>
+            <label>Contract Type</label>
+            <select class="contract-type-select">
+              <option value="DIGITMATCH">Matches</option>
+              <option value="DIGITEVEN">EVEN</option>
+              <option value="DIGITODD">ODD</option>
+              <option value="DIGITOVER">OVER</option>
+              <option value="DIGITUNDER">UNDER</option>
+            </select>
+          </div>
+          <div class="digit-selection-container">
+            <label>Digit to Match</label>
+            <select class="digit-select">
+              <option value="random">Random (0-9)</option>
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="grid">
+          <div>
+            <label>Duration (Ticks)</label>
+            <select class="duration-select">
+              <option value="1">1 Tick</option>
+              <option value="2">2 Ticks</option>
+              <option value="3">3 Ticks</option>
+              <option value="4">4 Ticks</option>
+              <option value="5">5 Ticks</option>
+              <option value="6">6 Tick</option>
+              <option value="7">7 Ticks</option>
+              <option value="8">8 Ticks</option>
+              <option value="9">9 Ticks</option>
+            </select>
+          </div>
+          <div>
+            <label>Volatility Index</label>
+            <select class="volatility-select">
+              <option value="1HZ10V">Volatility 10 (1s)index</option>
+              <option value="R_10">Volatility 10 index </option>
+              <option value="1HZ15V">Volatility 15 (1s) index</option>
+              <option value="1HZ25V">Volatility 25 (1s) index</option>
+              <option value="R_25">Volatility 25 index</option>
+              <option value="1HZ30V">Volatility 30 (1s) index</option>
+              <option value="1HZ50V">Volatility 50 (1s) index</option>
+              <option value="R_50">Volatility 50 index</option>
+              <option value="1HZ75V">Volatility 75 (1s) index</option>
+              <option value="1HZ90V">Volatility 90 (1s) index</option>
+              <option value="R_100" selected>Volatility 100 index</option>
+              <option value="1HZ100V">Volatility 100 (1s) index</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <div class="box">
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <button class="btn-primary start-btn">⚡ START TRADING (INSTANT)</button>
+          <button class="btn-danger stop-btn" disabled>■ STOP</button>
+          <button class="small btn-info clear-logs-btn">🗑️ Clear Logs</button>
+        </div>
+        <div class="logs"></div>
+      </div>
+    `;
+  }
+  
+  setupDOMReferences() {
+    this.dom = {
+      card: document.getElementById(`bot-${this.id}`),
+      connectionStatus: document.querySelector(`#bot-${this.id} .connection-status`),
+      balanceDisplay: document.querySelector(`#bot-${this.id} .balance-display`),
+      emailDisplay: document.querySelector(`#bot-${this.id} .email-display`),
+      winsDisplay: document.querySelector(`#bot-${this.id} .wins-display`),
+      lossesDisplay: document.querySelector(`#bot-${this.id} .losses-display`),
+      profitDisplay: document.querySelector(`#bot-${this.id} .profit-display`),
+      targetProfitDisplay: document.querySelector(`#bot-${this.id} .target-profit-display`),
+      nextStakeDisplay: document.getElementById(`next-stake-${this.id}`),
+      logs: document.querySelector(`#bot-${this.id} .logs`),
+      connectBtn: document.querySelector(`#bot-${this.id} .connect-btn`),
+      disconnectBtn: document.querySelector(`#bot-${this.id} .disconnect-btn`),
+      startBtn: document.querySelector(`#bot-${this.id} .start-btn`),
+      stopBtn: document.querySelector(`#bot-${this.id} .stop-btn`),
+      clearLogsBtn: document.querySelector(`#bot-${this.id} .clear-logs-btn`),
+      apiTokenInput: document.querySelector(`#bot-${this.id} .api-token`),
+      baseStakeInput: document.querySelector(`#bot-${this.id} .base-stake`),
+      targetProfitInput: document.querySelector(`#bot-${this.id} .target-profit-input`),
+      multiplierInput: document.querySelector(`#bot-${this.id} .multiplier-input`),
+      contractTypeSelect: document.querySelector(`#bot-${this.id} .contract-type-select`),
+      digitSelect: document.querySelector(`#bot-${this.id} .digit-select`),
+      durationSelect: document.querySelector(`#bot-${this.id} .duration-select`),
+      volatilitySelect: document.querySelector(`#bot-${this.id} .volatility-select`),
+      digitSelectionContainer: document.querySelector(`#bot-${this.id} .digit-selection-container`)
+    };
+  }
+  
+  attachEventListeners() {
+    this.dom.connectBtn.addEventListener('click', () => this.connect());
+    this.dom.disconnectBtn.addEventListener('click', () => this.disconnect());
+    this.dom.startBtn.addEventListener('click', () => this.startTrading());
+    this.dom.stopBtn.addEventListener('click', () => this.stopTrading());
+    this.dom.clearLogsBtn.addEventListener('click', () => this.clearLogs());
+    
+    this.dom.contractTypeSelect.addEventListener('change', () => {
+      this.updateDigitSelectionVisibility();
+    });
+    
+    const settingsInputs = [
+      this.dom.baseStakeInput,
+      this.dom.targetProfitInput,
+      this.dom.digitSelect,
+      this.dom.durationSelect,
+      this.dom.volatilitySelect,
+      this.dom.multiplierInput
+    ];
+    
+    settingsInputs.forEach(input => {
+      input.addEventListener('change', () => this.updateSettings());
+    });
+    
+    this.dom.apiTokenInput.addEventListener('input', () => {
+      this.apiToken = this.dom.apiTokenInput.value;
+    });
+  }
+  
+  updateSettings() {
+    let rawBase = parseFloat(this.dom.baseStakeInput.value);
+    if (isNaN(rawBase) || rawBase < 0.35) rawBase = 0.35;
+    if (rawBase > 50000) rawBase = 50000;
+    this.baseStake = Math.round(rawBase * 100) / 100;
+    this.dom.baseStakeInput.value = this.baseStake.toFixed(2);
+    
+    if (!this.isTrading) {
+      this.currentStake = this.baseStake;
+      this.nextStake = this.baseStake;
+    }
+    
+    this.targetProfit = parseFloat(this.dom.targetProfitInput.value) || 0;
+    this.settings.digit = this.dom.digitSelect.value;
+    this.settings.duration = this.dom.durationSelect.value;
+    this.settings.volatility = this.dom.volatilitySelect.value;
+    this.settings.contractType = this.dom.contractTypeSelect.value;
+    
+    // FIXED: Support decimal multipliers (0.5, 1.5, 2.5, etc.)
+    let mult = parseFloat(this.dom.multiplierInput.value);
+    if (isNaN(mult) || mult < 0.1) mult = 1.0;
+    if (mult > 10) mult = 10;
+    this.multiplier = Math.round(mult * 10) / 10; // Keep 1 decimal precision
+    this.dom.multiplierInput.value = this.multiplier.toFixed(1);
+    
+    this.dom.targetProfitDisplay.textContent = `$${this.targetProfit.toFixed(2)}`;
+    this.updateNextStakeDisplay();
+  }
+  
+  updateNextStakeDisplay() {
+    if (this.dom.nextStakeDisplay) {
+      this.dom.nextStakeDisplay.innerHTML = `Next Stake: $${this.nextStake.toFixed(2)} (${this.multiplier}x multiplier)`;
+      if (this.pendingMultiplier) {
+        this.dom.nextStakeDisplay.style.background = 'rgba(255,68,68,0.2)';
+        this.dom.nextStakeDisplay.style.border = '1px solid #ff4444';
+      } else {
+        this.dom.nextStakeDisplay.style.background = 'rgba(156,39,176,0.2)';
+        this.dom.nextStakeDisplay.style.border = '1px solid rgba(156,39,176,0.5)';
+      }
+    }
+  }
+  
+  updateDigitSelectionVisibility() {
+    const contractType = this.dom.contractTypeSelect.value;
+    const container = this.dom.digitSelectionContainer;
+    if (contractType === 'DIGITEVEN' || contractType === 'DIGITODD') {
+      container.style.opacity = '0.5';
+      container.style.pointerEvents = 'none';
+    } else {
+      container.style.opacity = '1';
+      container.style.pointerEvents = 'auto';
+    }
+  }
+  
+  log(message) {
+    const timestamp = new Date().toLocaleTimeString();
+    this.dom.logs.innerHTML = `[${timestamp}] ${message}<br>` + this.dom.logs.innerHTML;
+  }
+  
+  clearLogs() {
+    this.dom.logs.innerHTML = '';
+    this.log('Logs cleared');
+  }
+  
+  setStatus(status, isConnected = false) {
+    this.dom.connectionStatus.textContent = status;
+    if (isConnected) {
+      this.dom.connectionStatus.className = 'value connection-status status-connected';
+    } else if (status === 'Connecting...') {
+      this.dom.connectionStatus.className = 'value connection-status status-connecting';
+    } else {
+      this.dom.connectionStatus.className = 'value connection-status status-disconnected';
+    }
+  }
+  
+  updateBalance(balance) {
+    if (this.initialBalance === 0 && balance > 0) {
+      this.initialBalance = balance;
+    }
+    
+    const profitLoss = balance - this.initialBalance;
+    this.totalProfit = profitLoss;
+    this.accountBalance = balance;
+    
+    if (this.email) {
+      uniqueAccounts.set(this.email, {
+        balance: balance,
+        lastUpdated: Date.now()
+      });
+    }
+    
+    this.dom.balanceDisplay.textContent = `$${balance.toFixed(2)}`;
+    this.dom.profitDisplay.textContent = `$${profitLoss.toFixed(2)}`;
+    this.dom.profitDisplay.style.color = profitLoss > 0 ? '#00ff88' : profitLoss < 0 ? '#ff4444' : '#ffffff';
+    
+    updateMasterStats();
+    
+    // Check individual target
+    if (this.targetProfit > 0 && this.totalProfit >= this.targetProfit) {
+      this.log(`🎯 Individual target reached: $${this.totalProfit.toFixed(2)} / $${this.targetProfit.toFixed(2)}`);
+      stopAllBotsImmediately(this.id);
+    }
+    
+    // Check global target
+    if (globalTargetProfit > 0) {
+      const totalProfit = calculateTotalProfit();
+      if (totalProfit >= globalTargetProfit) {
+        this.log(`🎯 GLOBAL Target reached: $${totalProfit.toFixed(2)} / $${globalTargetProfit.toFixed(2)}`);
+        stopAllBotsImmediately(this.id);
+      }
+    }
+  }
+  
+  updateEmail(email) {
+    this.email = email;
+    this.dom.emailDisplay.textContent = email || '-';
+  }
+  
+  connect() {
+    const token = this.dom.apiTokenInput.value.trim();
+    if (!token) { 
+      this.log('❌ Please enter API token'); 
+      return; 
+    }
+    
+    this.apiToken = token;
+    
+    if (this.ws) {
+      try {
+        this.ws.close();
+      } catch (e) {}
+      this.ws = null;
+    }
+    
+    this.setStatus('Connecting...', false);
+    this.log('🔄 Connecting to Deriv...');
+    
+    // PUBLIC APP ID - No markup configured
+    const DERIV_WS = "wss://ws.binaryws.com/websockets/v3?app_id=1089";
+    
+    try {
+      this.ws = new WebSocket(DERIV_WS);
+    } catch (error) {
+      this.log(`❌ Connection error: ${error.message}`);
+      this.setStatus('Connection Failed', false);
+      return;
+    }
+    
+    const connectionTimeout = setTimeout(() => {
+      if (this.ws && this.ws.readyState !== WebSocket.OPEN) {
+        this.log('❌ Connection timeout');
+        this.ws.close();
+        this.setStatus('Timeout', false);
+      }
+    }, 10000);
+    
+    this.ws.onopen = () => {
+      clearTimeout(connectionTimeout);
+      this.log('✅ WebSocket connected. Authorizing...');
+      this.ws.send(JSON.stringify({ authorize: this.apiToken }));
+    };
+    
+    this.ws.onmessage = (ev) => {
+      try {
+        const data = JSON.parse(ev.data);
+        
+        if (data.msg_type === 'authorize') {
+          if (data.error) {
+            this.log(`❌ Authorization failed: ${data.error.message}`);
+            this.setStatus('Auth Failed', false);
+            return;
+          }
+          
+          this.isConnected = true;
+          const balance = parseFloat(data.authorize.balance) || 0;
+          const email = data.authorize.email || 'unknown';
+          const currency = data.authorize.currency || 'USD';
+          
+          this.updateEmail(email);
+          this.updateBalance(balance);
+          this.setStatus(`Connected (${currency})`, true);
+          this.log(`✅ Authorized! Email: ${email}`);
+          this.log(`💰 Balance: ${currency} ${balance.toFixed(2)}`);
+          
+          // Subscribe to balance updates
+          this.ws.send(JSON.stringify({ balance: 1, subscribe: 1 }));
+          
+          updateMasterStats();
+          checkStartAllBotsButton();
+        }
+        
+        else if (data.msg_type === 'balance') {
+          if (data.balance && typeof data.balance.balance !== 'undefined') {
+            const newBalance = parseFloat(data.balance.balance);
+            if (Math.abs(newBalance - this.accountBalance) > 0.001) {
+              const change = newBalance - this.accountBalance;
+              this.lastProfitLoss = change;
+              
+              if (change > 0) {
+                this.log(`📈 Balance update: +${change.toFixed(2)}`);
+              } else if (change < 0) {
+                this.log(`📉 Balance update: ${change.toFixed(2)}`);
+              }
+              
+              this.updateBalance(newBalance);
+            }
+          }
+        }
+        
+        else if (data.msg_type === 'buy') {
+          if (data.buy) {
+            this.currentContractId = data.buy.contract_id;
+            this.log(`✅ Trade opened: Contract ID ${this.currentContractId}`);
+            this.log(`💰 Purchase price: $${data.buy.buy_price}`);
+            
+            // IMMEDIATELY subscribe to contract updates - NO DELAY
+            this.ws.send(JSON.stringify({
+              proposal_open_contract: 1,
+              contract_id: this.currentContractId,
+              subscribe: 1
+            }));
+            this.log(`📡 Subscribed to live updates`);
+          }
+        }
+        
+        else if (data.msg_type === 'proposal_open_contract') {
+          const contract = data.proposal_open_contract;
+          if (contract && contract.contract_id === this.currentContractId) {
+            // Show progress for longer contracts
+            if (contract.is_sold !== 1 && contract.entry_tick && contract.current_spot) {
+              this.log(`📊 Progress: ${contract.entry_tick} → ${contract.current_spot}`);
+            }
+            
+            if (contract.is_sold === 1) {
+              const profit = parseFloat(contract.profit) || 0;
+              
+              if (profit > 0) {
+                this.log(`🎉 WIN! Profit: $${profit.toFixed(2)}`);
+                this.handleWin();
+              } else if (profit < 0) {
+                this.log(`😢 Loss: $${Math.abs(profit).toFixed(2)}`);
+                this.handleLoss();
+              } else {
+                this.log(`😐 Contract sold with 0 profit`);
+                this.currentContractId = null;
+              }
+            }
+          }
+        }
+        
+        else if (data.msg_type === 'error') {
+          if (data.error) {
+            if (!data.error.message.includes('already subscribed')) {
+              this.log(`⚠️ Error: ${data.error.message}`);
+            }
+          }
+        }
+        
+        else if (data.error) {
+          if (!data.error.message.includes('already subscribed')) {
+            this.log(`⚠️ API Error: ${data.error.message}`);
+          }
+        }
+        
+      } catch (err) {
+        console.error('Message parse error:', err);
+        this.log(`⚠️ Parse error: ${err.message}`);
+      }
+    };
+    
+    this.ws.onerror = (error) => {
+      clearTimeout(connectionTimeout);
+      console.error('WebSocket error:', error);
+      this.log('❌ WebSocket connection error');
+      this.setStatus('Connection Error', false);
+      updateMasterStats();
+    };
+    
+    this.ws.onclose = (event) => {
+      clearTimeout(connectionTimeout);
+      this.isConnected = false;
+      this.setStatus('Disconnected', false);
+      this.log(`🔌 Disconnected (code: ${event.code})`);
+      
+      if (this.email) {
+        const otherBotWithSameEmail = bots.find(bot => 
+          bot.id !== this.id && bot.email === this.email && bot.isConnected
+        );
+        if (!otherBotWithSameEmail) {
+          uniqueAccounts.delete(this.email);
+        }
+      }
+      
+      if (this.isTrading) {
+        this.stopTrading();
+      }
+      
+      updateMasterStats();
+      checkStartAllBotsButton();
+    };
+  }
+  
+  handleWin() {
+    this.wins++;
+    this.dom.winsDisplay.textContent = this.wins;
+    this.currentStake = this.baseStake; // Reset stake on win
+    this.nextStake = this.baseStake;
+    this.pendingMultiplier = false;
+    this.updateNextStakeDisplay();
+    this.currentContractId = null;
+    
+    // Visual indicator
+    this.dom.card.classList.add('win-indicator');
+    setTimeout(() => this.dom.card.classList.remove('win-indicator'), 2000);
+    
+    // CRITICAL: Stop ALL bots immediately when ANY bot wins
+    this.log('🛑 WIN DETECTED - Stopping ALL bots!');
+    stopAllBotsImmediately(this.id);
+  }
+  
+  handleLoss() {
+    this.losses++;
+    this.dom.lossesDisplay.textContent = this.losses;
+    
+    // FIXED: Apply multiplier with proper decimal support
+    let nextStake = this.currentStake * this.multiplier;
+    this.currentStake = clampStake(nextStake);
+    this.nextStake = this.currentStake;
+    this.pendingMultiplier = true;
+    this.updateNextStakeDisplay();
+    this.currentContractId = null;
+    this.log(`🔁 Next stake multiplied to $${this.currentStake.toFixed(2)} (${this.multiplier}x)`);
+    
+    // Continue trading if not stopped
+    if (this.isTrading && !this.stopRequested) {
+      this.prepareNextTrade();
+    }
+  }
+  
+  prepareNextTrade() {
+    if (!this.isTrading || this.stopRequested) return;
+    
+    // Add this bot to pending set
+    pendingBots.add(this);
+    
+    // If sync not in progress, start the 5-second countdown (ONLY DELAY AFTER TRADES)
+    if (!isSyncInProgress) {
+      isSyncInProgress = true;
+      
+      // Log the sync start for all pending bots
+      bots.forEach(bot => {
+        if (pendingBots.has(bot)) {
+          bot.log(`⏱️ Waiting 5 seconds for next synchronized round...`);
+        }
+      });
+      
+      // Clear any existing timer
+      if (syncTimer) {
+        clearTimeout(syncTimer);
+      }
+      
+      // Set timer for 5 seconds
+      syncTimer = setTimeout(() => {
+        syncNextRound();
+      }, 5000);
+    }
+  }
+  
+  disconnect() {
+    if (this.ws) {
+      this.ws.close();
+      this.ws = null;
+    }
+    this.isConnected = false;
+    this.setStatus('Disconnected', false);
+    this.log('👋 Disconnected manually');
+    
+    if (this.isTrading) {
+      this.stopTrading();
+    }
+    
+    // Remove from pending if present
+    pendingBots.delete(this);
+    
+    updateMasterStats();
+    checkStartAllBotsButton();
+  }
+  
+  placeTrade() {
+    if (!this.isTrading || this.currentContractId || !this.isConnected || !this.ws) {
+      return;
+    }
+    
+    this.updateSettings();
+    
+    if (this.currentStake > this.accountBalance) {
+      this.log(`❌ Insufficient balance: need $${this.currentStake.toFixed(2)}, have $${this.accountBalance.toFixed(2)}`);
+      this.stopTrading();
+      return;
+    }
+    
+    let digit = this.settings.digit;
+    if (digit === 'random') {
+      digit = Math.floor(Math.random() * 10).toString();
+    }
+    
+    // INSTANT proposal request - NO DELAY
+    const proposalRequest = {
+      proposal: 1,
+      amount: this.currentStake,
+      basis: "stake",
+      contract_type: this.settings.contractType,
+      currency: "USD",
+      duration: parseInt(this.settings.duration),
+      duration_unit: "t",
+      symbol: this.settings.volatility
+    };
+
+    // Add barrier/digit for relevant contract types
+    if (this.settings.contractType === 'DIGITMATCH' || 
+        this.settings.contractType === 'DIGITOVER' || 
+        this.settings.contractType === 'DIGITUNDER') {
+      proposalRequest.barrier = digit;
+      this.log(`📊 Using barrier: ${digit}`);
+    }
+    
+    if (this.settings.contractType === 'DIGITEVEN') {
+      this.log(`📊 Trading EVEN numbers only`);
+    }
+    if (this.settings.contractType === 'DIGITODD') {
+      this.log(`📊 Trading ODD numbers only`);
+    }
+    
+    this.log(`📊 Requesting proposal: $${this.currentStake.toFixed(2)} ${this.settings.contractType}`);
+    this.ws.send(JSON.stringify(proposalRequest));
+    
+    // Listen for proposal response - INSTANT
+    const proposalHandler = (ev) => {
+      try {
+        const data = JSON.parse(ev.data);
+        if (data.msg_type === 'proposal' && data.proposal && !data.error) {
+          this.ws.removeEventListener('message', proposalHandler);
+          
+          // INSTANT buy - NO DELAY
+          const buyRequest = {
+            buy: data.proposal.id,
+            price: this.currentStake
+          };
+          
+          this.log(`💳 Buying contract: ${data.proposal.id}`);
+          this.ws.send(JSON.stringify(buyRequest));
+        } else if (data.msg_type === 'error' || data.error) {
+          this.ws.removeEventListener('message', proposalHandler);
+          const errorMsg = data.error ? data.error.message : 'Unknown error';
+          this.log(`❌ Proposal error: ${errorMsg}`);
+          
+          // Try again in 5 seconds if still trading (ONLY DELAY AFTER ERRORS)
+          if (this.isTrading && !this.stopRequested) {
+            this.log(`⏱️ Will retry in 5 seconds...`);
+            setTimeout(() => this.placeTrade(), 5000);
+          }
+        }
+      } catch (err) {
+        console.error('Proposal handler error:', err);
+      }
+    };
+    
+    this.ws.addEventListener('message', proposalHandler);
+  }
+  
+  startTrading() {
+    if (!this.isConnected) {
+      this.log('❌ Please connect first');
+      return;
+    }
+    
+    this.updateSettings();
+    this.isTrading = true;
+    this.stopRequested = false;
+    this.currentContractId = null;
+    this.currentStake = this.baseStake;
+    this.nextStake = this.baseStake;
+    this.pendingMultiplier = false;
+    this.updateNextStakeDisplay();
+    
+    this.dom.startBtn.disabled = true;
+    this.dom.stopBtn.disabled = false;
+    
+    this.log('🚀 Trading started - INSTANT EXECUTION MODE');
+    roundCount = 1;
+    updateMasterStats();
+    
+    // Place first trade INSTANTLY - NO DELAY
+    this.placeTrade();
+  }
+  
+  stopTrading() {
+    this.isTrading = false;
+    this.stopRequested = true;
+    this.dom.startBtn.disabled = false;
+    this.dom.stopBtn.disabled = true;
+    this.log('⏹ Trading stopped');
+    
+    // Remove from pending if present
+    pendingBots.delete(this);
+    
+    // If no more pending bots, cancel sync
+    if (pendingBots.size === 0 && syncTimer) {
+      clearTimeout(syncTimer);
+      syncTimer = null;
+      isSyncInProgress = false;
+    }
+    
+    updateMasterStats();
+  }
+  
+  remove() {
+    if (this.ws) {
+      this.ws.close();
+    }
+    pendingBots.delete(this);
+    this.dom.card.remove();
+  }
+  
+  duplicate() {
+    const newBot = new TradingBot(botCounter++, `${this.name} Copy`);
+    newBot.apiToken = this.apiToken;
+    newBot.dom.apiTokenInput.value = this.apiToken;
+    newBot.dom.baseStakeInput.value = this.baseStake;
+    newBot.dom.targetProfitInput.value = this.targetProfit;
+    newBot.dom.multiplierInput.value = this.multiplier;
+    newBot.dom.contractTypeSelect.value = this.settings.contractType;
+    newBot.dom.digitSelect.value = this.settings.digit;
+    newBot.dom.durationSelect.value = this.settings.duration;
+    newBot.dom.volatilitySelect.value = this.settings.volatility;
+    newBot.updateDigitSelectionVisibility();
+    newBot.updateSettings();
+    return newBot;
+  }
+  
+  resetProfit() {
+    this.initialBalance = this.accountBalance;
+    this.totalProfit = 0;
+    this.wins = 0;
+    this.losses = 0;
+    this.currentStake = this.baseStake;
+    this.nextStake = this.baseStake;
+    this.pendingMultiplier = false;
+    this.updateNextStakeDisplay();
+    
+    this.dom.winsDisplay.textContent = '0';
+    this.dom.lossesDisplay.textContent = '0';
+    this.dom.profitDisplay.textContent = '$0.00';
+    this.dom.profitDisplay.style.color = '#fff';
+    this.log('📊 Stats reset');
+  }
+}
+
+// MASTER CONTROL FUNCTIONS
+function addNewBot() {
+  const bot = new TradingBot(botCounter++);
+  bots.push(bot);
+  updateMasterStats();
+}
+
+function duplicateBot(botId) {
+  const bot = bots.find(b => b.id === botId);
+  if (bot) {
+    const newBot = bot.duplicate();
+    bots.push(newBot);
+    updateMasterStats();
+  }
+}
+
+function removeBot(botId) {
+  const index = bots.findIndex(b => b.id === botId);
+  if (index !== -1) {
+    bots[index].remove();
+    bots.splice(index, 1);
+    updateMasterStats();
+  }
+}
+
+function startAllBots() {
+  roundCount = 1;
+  bots.forEach(bot => {
+    if (bot.isConnected && !bot.isTrading) {
+      bot.startTrading();
+    }
+  });
+}
+
+function stopAllBots() {
+  bots.forEach(bot => {
+    if (bot.isTrading) {
+      bot.stopTrading();
+    }
+  });
+  isSyncInProgress = false;
+  pendingBots.clear();
+  if (syncTimer) {
+    clearTimeout(syncTimer);
+    syncTimer = null;
+  }
+}
+
+function clearAllLogs() {
+  bots.forEach(bot => bot.clearLogs());
+}
+
+function calculateTotalBalance() {
+  let total = 0;
+  const processed = new Set();
+  bots.forEach(bot => {
+    if (bot.isConnected && bot.email && bot.accountBalance > 0 && !processed.has(bot.email)) {
+      total += bot.accountBalance;
+      processed.add(bot.email);
+    }
+  });
+  return total;
+}
+
+function calculateTotalProfit() {
+  let total = 0;
+  const processed = new Set();
+  bots.forEach(bot => {
+    if (bot.isConnected && bot.email && !processed.has(bot.email)) {
+      total += bot.totalProfit;
+      processed.add(bot.email);
+    }
+  });
+  return total;
+}
+
+function updateMasterStats() {
+  document.getElementById('totalBots').textContent = bots.length;
+  document.getElementById('runningBots').textContent = bots.filter(b => b.isTrading).length;
+  document.getElementById('connectedBots').textContent = bots.filter(b => b.isConnected).length;
+  
+  const uniqueEmails = new Set();
+  bots.forEach(bot => {
+    if (bot.isConnected && bot.email) {
+      uniqueEmails.add(bot.email);
+    }
+  });
+  document.getElementById('uniqueAccounts').textContent = uniqueEmails.size;
+  
+  document.getElementById('totalBalance').textContent = `$${calculateTotalBalance().toFixed(2)}`;
+  document.getElementById('totalMasterProfit').textContent = `$${calculateTotalProfit().toFixed(2)}`;
+  
+  const targetInput = document.getElementById('globalTargetProfit');
+  globalTargetProfit = parseFloat(targetInput.value) || 0;
+  document.getElementById('targetProfitDisplay').textContent = `$${globalTargetProfit.toFixed(2)}`;
+}
+
+function checkStartAllBotsButton() {
+  const btn = document.getElementById('startAllBots');
+  if (bots.length === 0) {
+    btn.disabled = true;
+    btn.classList.add('btn-disabled');
+    return;
+  }
+  
+  const allConnected = bots.every(bot => bot.isConnected);
+  const allHaveTokens = bots.every(bot => bot.apiToken && bot.apiToken.trim() !== '');
+  
+  if (allConnected && allHaveTokens) {
+    btn.disabled = false;
+    btn.classList.remove('btn-disabled');
+  } else {
+    btn.disabled = true;
+    btn.classList.add('btn-disabled');
+  }
+}
+
+function toggleAutoConnect() {
+  autoConnectEnabled = !autoConnectEnabled;
+  const button = document.getElementById('toggleAutoConnect');
+  
+  if (autoConnectEnabled) {
+    button.textContent = '🔌 Auto-Connect: ON';
+    button.classList.remove('btn-success');
+    button.classList.add('btn-warning');
+    
+    if (autoConnectInterval) clearInterval(autoConnectInterval);
+    autoConnectInterval = setInterval(() => {
+      if (autoConnectEnabled) {
+        bots.forEach(bot => {
+          if (!bot.isConnected && bot.apiToken) {
+            bot.connect();
+          }
+        });
+      }
+    }, 5000);
+  } else {
+    button.textContent = '🔌 Auto-Connect: OFF';
+    button.classList.remove('btn-warning');
+    button.classList.add('btn-success');
+    
+    if (autoConnectInterval) {
+      clearInterval(autoConnectInterval);
+      autoConnectInterval = null;
+    }
+  }
+}
+
+function refreshTargets() {
+  // Reset global target
+  globalTargetProfit = 0;
+  document.getElementById('globalTargetProfit').value = '0';
+  document.getElementById('targetProfitDisplay').textContent = '$0.00';
+  
+  // Reset all bots
+  bots.forEach(bot => {
+    bot.targetProfit = 0;
+    if (bot.dom.targetProfitInput) {
+      bot.dom.targetProfitInput.value = '0';
+    }
+    if (bot.dom.targetProfitDisplay) {
+      bot.dom.targetProfitDisplay.textContent = '$0.00';
+    }
+    bot.resetProfit();
+    bot.log('🎯 Targets and profit reset');
+  });
+  
+  updateMasterStats();
+}
+
+// INITIALIZATION
+document.addEventListener('DOMContentLoaded', () => {
+  // Add first bot
+  addNewBot();
+  
+  // Master control buttons
+  document.getElementById('addNewBot').addEventListener('click', addNewBot);
+  document.getElementById('startAllBots').addEventListener('click', startAllBots);
+  document.getElementById('stopAllBots').addEventListener('click', stopAllBots);
+  document.getElementById('clearAllLogs').addEventListener('click', clearAllLogs);
+  document.getElementById('toggleAutoConnect').addEventListener('click', toggleAutoConnect);
+  document.getElementById('refreshTargets').addEventListener('click', refreshTargets);
+  
+  // Global target profit change
+  document.getElementById('globalTargetProfit').addEventListener('change', updateMasterStats);
+  
+  // Bot container event delegation for duplicate/remove
+  document.getElementById('botContainer').addEventListener('click', (e) => {
+    if (e.target.classList.contains('duplicate-bot')) {
+      const botId = parseInt(e.target.dataset.botid);
+      duplicateBot(botId);
+    }
+    if (e.target.classList.contains('remove-bot')) {
+      const botId = parseInt(e.target.dataset.botid);
+      removeBot(botId);
+    }
+  });
+});
+
+// Cleanup on page unload
+window.addEventListener('beforeunload', () => {
+  if (autoConnectInterval) clearInterval(autoConnectInterval);
+  if (syncTimer) clearTimeout(syncTimer);
+  
+  bots.forEach(bot => {
+    if (bot.ws) {
+      bot.ws.close();
+    }
+  });
+});
+</script>
+</body>
+</html>
